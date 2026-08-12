@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login & Register | PennyFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2" style="background: rgba(217, 70, 239, 0.2);"></div>
+
+    <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+
+    <div class="auth-container">
+        <div class="auth-card" id="loginView">
+            <h2 class="auth-title brand-font d-flex align-items-center justify-content-center gap-2">
+                <div class="flowing-p-logo shadow-sm"
+                    style="font-size: 20px; width: 34px; height: 34px; margin-bottom: 3px;">P</div>
+                PennyFlow
+            </h2>
+            <p class="text-center text-muted mb-4">Welcome back! Please login to your account.</p>
+
+            <!-- Login Form element -->
+            <form id="loginForm" novalidate onsubmit="return handleLogin(event);">
+
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+                    <label for="loginEmail">Email address</label>
+                    <div class="validation-message" id="loginEmailError">Please enter a valid email.</div>
+                </div>
+
+                <div class="form-floating mb-3 password-wrap">
+                    <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                    <label for="loginPassword">Password</label>
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+                    <div class="validation-message" id="loginPasswordError">Please enter your password.</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="text-primary text-decoration-none fw-medium" style="font-size: 0.9rem;"
+                        onclick="alert('Forgot Password UI only')">Forgot Password?</a>
+                </div>
+
+                <div class="validation-message text-center mb-3" id="loginGlobalError"></div>
+                <button class="btn btn-primary-custom auth-btn" type="submit" id="loginSubmitBtn" disabled>Login to
+                    Dashboard</button>
+            </form>
+
+            <div class="auth-switch">
+                <span>Don't have an account? <a href="#" onclick="toggleView('register')">Register here</a></span>
+            </div>
+        </div>
+
+        <!-- Registration View -->
+        <div class="auth-card" id="registerView" style="display: none;">
+            <h2 class="auth-title brand-font d-flex align-items-center justify-content-center gap-2">
+                <div class="flowing-p-logo shadow-sm"
+                    style="font-size: 20px; width: 34px; height: 34px; margin-bottom: 3px;">P</div>
+                PennyFlow
+            </h2>
+            <p class="text-center text-muted mb-4">Start your journey to better financial health.</p>
+
+            <form id="registerForm" novalidate onsubmit="return handleRegister(event);">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="regName" placeholder="John Doe" required>
+                    <label for="regName">Full Name</label>
+                    <div class="validation-message" id="regNameError">Name is required.</div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="regEmail" placeholder="name@example.com" required>
+                    <label for="regEmail">Email address</label>
+                    <div class="validation-message" id="regEmailError">Please enter a valid email.</div>
+                </div>
+
+                <div class="form-floating mb-3 password-wrap">
+                    <input type="password" class="form-control" id="regPassword" placeholder="Password" required>
+                    <label for="regPassword">Password</label>
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('regPassword', this)"></i>
+                    <div class="pass-reqs">
+                        <div class="req" id="req-length"><i class="fa-solid fa-info-circle"></i> Min 8 characters</div>
+                        <div class="req" id="req-upper"><i class="fa-solid fa-info-circle"></i> 1 Uppercase Letter</div>
+                        <div class="req" id="req-lower"><i class="fa-solid fa-info-circle"></i> 1 Lowercase Letter</div>
+                        <div class="req" id="req-num"><i class="fa-solid fa-info-circle"></i> 1 Number</div>
+                        <div class="req" id="req-spec"><i class="fa-solid fa-info-circle"></i> 1 Special Character</div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-4 password-wrap">
+                    <input type="password" class="form-control" id="regConfirmPassword" placeholder="Confirm Password"
+                        required>
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('regConfirmPassword', this)"></i>
+                    <div class="validation-message" id="regMatchError">Passwords do not match.</div>
+                </div>
+
+                <button class="btn btn-primary-custom auth-btn" type="submit" id="regSubmitBtn" disabled>Create
+                    Account</button>
+            </form>
+
+            <div class="auth-switch">
+                <span>Already have an account? <a href="#" onclick="toggleView('login')">Login here</a></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // View Toggling logic
+        function toggleView(view) {
+            if (view === 'register') {
+                document.getElementById('loginView').style.display = 'none';
+                document.getElementById('registerView').style.display = 'block';
+            } else {
+                document.getElementById('registerView').style.display = 'none';
+                document.getElementById('loginView').style.display = 'block';
+            }
+        }
+
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // REGISTRATION VALIDATION LOGIC
+        const regName = document.getElementById('regName');
+        const regEmail = document.getElementById('regEmail');
+        const regPassword = document.getElementById('regPassword');
+        const regConfirmPassword = document.getElementById('regConfirmPassword');
+        const regSubmitBtn = document.getElementById('regSubmitBtn');
+
+        // Requirements hooks
+        const reqLength = document.getElementById('req-length');
+        const reqUpper = document.getElementById('req-upper');
+        const reqLower = document.getElementById('req-lower');
+        const reqNum = document.getElementById('req-num');
+        const reqSpec = document.getElementById('req-spec');
+
+        function checkReq(element, isValid) {
+            if (isValid) {
+                element.classList.add('met');
+                element.querySelector('i').classList.replace('fa-info-circle', 'fa-check-circle');
+            } else {
+                element.classList.remove('met');
+                element.querySelector('i').classList.replace('fa-check-circle', 'fa-info-circle');
+            }
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validateRegistration() {
+            const n = regName.value.trim();
+            const e = regEmail.value.trim();
+            const p = regPassword.value;
+            const cp = regConfirmPassword.value;
+
+            let isValid = true;
+
+            // Check Name
+            if (n === '') isValid = false;
+
+            // Check Email
+            if (!validateEmail(e)) isValid = false;
+
+            // Check Password
+            const hasLength = p.length >= 8;
+            const hasUpper = /[A-Z]/.test(p);
+            const hasLower = /[a-z]/.test(p);
+            const hasNum = /[0-9]/.test(p);
+            const hasSpec = /[^a-zA-Z0-9]/.test(p);
+
+            checkReq(reqLength, hasLength);
+            checkReq(reqUpper, hasUpper);
+            checkReq(reqLower, hasLower);
+            checkReq(reqNum, hasNum);
+            checkReq(reqSpec, hasSpec);
+
+            if (!(hasLength && hasUpper && hasLower && hasNum && hasSpec)) isValid = false;
+
+            // Check Match
+            if (p !== cp || p === '') isValid = false;
+
+            regSubmitBtn.disabled = !isValid;
+        }
+
+        [regName, regEmail, regPassword, regConfirmPassword].forEach(input => {
+            input.addEventListener('input', () => {
+                // Prevent spaces in password fields if needed
+                if (input.id.includes('Password')) {
+                    input.value = input.value.replace(/\s/g, "");
+                }
+                validateRegistration();
+            });
+        });
+
+        regConfirmPassword.addEventListener('input', () => {
+            const error = document.getElementById('regMatchError');
+            if (regPassword.value !== regConfirmPassword.value && regConfirmPassword.value !== '') {
+                error.classList.add('active');
+            } else {
+                error.classList.remove('active');
+            }
+        });
+
+        async function handleRegister(e) {
+            e.preventDefault();
+
+            const user = {
+                name: regName.value.trim(),
+                email: regEmail.value.trim().toLowerCase(),
+                password: regPassword.value
+            };
+
+            try {
+                const res = await fetch('http://localhost:5000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(user)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    alert(data.message || 'Registration failed');
+                    return false;
+                }
+                localStorage.setItem('pennyFlow_user', JSON.stringify(data));
+                window.location.href = 'Tracker.html';
+            } catch (err) {
+                alert('Server error.');
+            }
+            return false;
+        }
+
+        // LOGIN VALIDATION LOGIC
+        const loginEmail = document.getElementById('loginEmail');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+        function validateLogin() {
+            let eValid = validateEmail(loginEmail.value.trim());
+            let pValid = loginPassword.value.length > 0;
+            loginSubmitBtn.disabled = !(eValid && pValid);
+        }
+
+        [loginEmail, loginPassword].forEach(input => {
+            input.addEventListener('input', validateLogin);
+        });
+
+        async function handleLogin(e) {
+            e.preventDefault();
+
+            const errorDiv = document.getElementById('loginGlobalError');
+
+            try {
+                const res = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: loginEmail.value.trim().toLowerCase(),
+                        password: loginPassword.value
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    errorDiv.innerText = data.message || 'Invalid credentials.';
+                    errorDiv.classList.add('active');
+                    return false;
+                }
+
+                localStorage.setItem('pennyFlow_user', JSON.stringify(data));
+                window.location.href = 'Tracker.html';
+            } catch (err) {
+                errorDiv.innerText = 'Server error.';
+                errorDiv.classList.add('active');
+            }
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>

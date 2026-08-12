@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PennyFlow | Smart Financial Management</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+  <!-- Background Animated Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top custom-nav" id="navbar">
+    <div class="container">
+      <a class="navbar-brand brand-font" href="index.html">
+        <div class="flowing-p-logo me-2">P</div>
+        PennyFlow
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#how-it-works">How It Works</a>
+          </li>
+          <li class="nav-item ms-3">
+            <a class="btn btn-primary-custom px-4 py-2" href="auth.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center text-lg-start">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <span class="badge-custom"><i class="fa-solid fa-rocket me-2"></i> The future of finance</span>
+          <h1 class="hero-title">Take Control of Your <br>Wealth Effortlessly</h1>
+          <p class="hero-subtitle">Experience smart money management with PennyFlow. Track expenses, analyze your
+            financial habits, and secure your future in one beautifully designed platform.</p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="auth.html" class="btn btn-primary-custom text-decoration-none">Get Started Free</a>
+            <a href="#" class="btn btn-secondary-custom text-decoration-none" data-bs-toggle="modal"
+              data-bs-target="#healthCheckModal">Take a Financial Health Check</a>
+          </div>
+        </div>
+        <div class="col-lg-6 position-relative hero-img-container d-flex justify-content-center align-items-center"
+          style="min-height: 400px;">
+          <!-- Advanced Glowing Dashboard Card -->
+          <div class="glass-panel text-start p-4 w-100"
+            style="max-width: 450px; border-radius: 24px; position: relative; z-index: 2; box-shadow: 0 20px 50px rgba(13, 148, 136, 0.15); border: 1px solid rgba(13, 148, 136, 0.2);">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <p class="text-muted mb-1 fs-6">Total Balance</p>
+                <h3 class="fw-bold mb-0 text-dark" id="heroBalance" style="font-family: 'Outfit', sans-serif;">
+                  $14,230.50</h3>
+              </div>
+              <div class="flowing-p-logo" style="width: 48px; height: 48px; border-radius: 12px; font-size: 28px;">P
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted"><i class="fa-solid fa-arrow-trend-up text-secondary me-2"></i>Income</span>
+                <span class="text-dark fw-medium" id="heroIncomeText">+$4,500.00</span>
+              </div>
+              <div class="progress"
+                style="height: 8px; background: rgba(0, 0, 0, 0.05); border-radius: 10px; overflow: hidden;">
+                <div class="progress-bar" id="heroIncomeBar"
+                  style="width: 75%; background: var(--secondary); box-shadow: 0 0 10px var(--secondary); transition: width 0.5s ease-in-out;">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted"><i class="fa-solid fa-arrow-trend-down text-danger me-2"></i>Expenses</span>
+                <span class="text-dark fw-medium" id="heroExpenseText">-$1,250.00</span>
+              </div>
+              <div class="progress"
+                style="height: 8px; background: rgba(0, 0, 0, 0.05); border-radius: 10px; overflow: hidden;">
+                <div class="progress-bar" id="heroExpenseBar"
+                  style="width: 35%; background: var(--primary); box-shadow: 0 0 10px var(--primary); transition: width 0.5s ease-in-out;">
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between gap-2">
+              <button class="btn btn-sm btn-outline-secondary w-100" style="border-radius: 12px; font-weight: 600;"
+                onclick="simulateHeroAction('expense')">Simulate $50 Expense</button>
+              <button class="btn btn-sm btn-primary-custom w-100"
+                style="padding: 8px; font-weight: 600; border-radius: 12px;"
+                onclick="simulateHeroAction('income')">Simulate $100 Income</button>
+            </div>
+
+            <!-- Animated Glowing Rings Background -->
+            <div
+              style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%); z-index: -1;">
+            </div>
+            <div
+              style="position: absolute; bottom: -30px; left: -20px; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, rgba(13, 148, 136, 0.3) 0%, transparent 70%); z-index: -1;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Psychology of Money Section -->
+  <section class="py-5">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0 pe-lg-5">
+          <h2 class="fw-bold mb-4">The Psychology of Money</h2>
+          <p class="text-muted fs-5 mb-4">Studies show that actively tracking your expenses significantly reduces
+            financial anxiety and increases overall life satisfaction. When you see your money flow, you take back
+            control.</p>
+          <ul class="list-unstyled">
+            <li class="mb-3 d-flex align-items-center">
+              <div class="feature-icon-wrapper icon-success me-3" style="width: 40px; height: 40px; font-size: 16px;"><i
+                  class="fa-solid fa-check"></i></div>
+              <span class="fw-medium">Reduces stress from financial uncertainty</span>
+            </li>
+            <li class="mb-3 d-flex align-items-center">
+              <div class="feature-icon-wrapper icon-primary me-3" style="width: 40px; height: 40px; font-size: 16px;"><i
+                  class="fa-solid fa-brain"></i></div>
+              <span class="fw-medium">Builds healthier spending habits passively</span>
+            </li>
+            <li class="d-flex align-items-center">
+              <div class="feature-icon-wrapper icon-success me-3" style="width: 40px; height: 40px; font-size: 16px;"><i
+                  class="fa-solid fa-seedling"></i></div>
+              <span class="fw-medium">Fosters a growth mindset towards wealth</span>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0">
+          <div class="glass-panel p-4 p-md-5 w-100 shadow-sm mx-auto" style="max-width: 450px; border-radius: 24px;">
+            <h4 class="fw-bold text-dark mb-4 text-start">Daily Peace Checklist</h4>
+
+            <div class="form-check custom-checkbox mb-3 text-start ps-0 d-flex align-items-center">
+              <input class="form-check-input check-peace me-3 shadow-none mt-0" type="checkbox" value="" id="check1"
+                onclick="updatePeaceGauge()" style="width: 24px; height: 24px; cursor: pointer;">
+              <label class="form-check-label text-muted fw-medium fs-5" for="check1" style="cursor: pointer;">
+                Logged today's spending
+              </label>
+            </div>
+            <div class="form-check custom-checkbox mb-3 text-start ps-0 d-flex align-items-center">
+              <input class="form-check-input check-peace me-3 shadow-none mt-0" type="checkbox" value="" id="check2"
+                onclick="updatePeaceGauge()" style="width: 24px; height: 24px; cursor: pointer;">
+              <label class="form-check-label text-muted fw-medium fs-5" for="check2" style="cursor: pointer;">
+                Reviewed monthly budget
+              </label>
+            </div>
+            <div class="form-check custom-checkbox mb-4 text-start ps-0 d-flex align-items-center">
+              <input class="form-check-input check-peace me-3 shadow-none mt-0" type="checkbox" value="" id="check3"
+                onclick="updatePeaceGauge()" style="width: 24px; height: 24px; cursor: pointer;">
+              <label class="form-check-label text-muted fw-medium fs-5" for="check3" style="cursor: pointer;">
+                Set aside savings
+              </label>
+            </div>
+
+            <div class="position-relative d-flex justify-content-center mt-4">
+              <div class="position-relative d-inline-block">
+                <svg width="150" height="150" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="8"></circle>
+                  <circle id="peaceGauge" cx="50" cy="50" r="40" fill="none" stroke="var(--primary)" stroke-width="8"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"
+                    style="transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1); transform: rotate(-90deg); transform-origin: 50% 50%; filter: drop-shadow(0 0 8px rgba(13,148,136,0.5));">
+                  </circle>
+                </svg>
+                <div class="position-absolute top-50 start-50 translate-middle text-center">
+                  <i class="fa-solid fa-peace text-dark mb-1 fs-3" id="peaceIcon" style="transition: color 0.5s;"></i>
+                  <span class="fw-bold d-block text-dark" id="peacePercent">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-5 glass-panel mb-5"
+    style="border-radius: 40px; margin: 0 20px; border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3">How PennyFlow Works</h2>
+        <p class="text-muted">Three simple steps to mastering your personal finances.</p>
+      </div>
+      <div class="row text-center g-4">
+        <div class="col-md-4">
+          <div class="h1 text-primary mb-3"><i class="fa-solid fa-plus-circle"></i></div>
+          <h4 class="fw-bold">1. Add Income</h4>
+          <p class="text-muted">Start by setting your baseline. Tell PennyFlow what you earn to establish your financial
+            starting point.</p>
+        </div>
+        <div class="col-md-4">
+          <div class="h1 text-secondary mb-3"><i class="fa-solid fa-list-check"></i></div>
+          <h4 class="fw-bold">2. Track Expenses</h4>
+          <p class="text-muted">Quickly log your daily spendings. Our intuitive UI makes categorizing an effortless
+            habit.</p>
+        </div>
+        <div class="col-md-4">
+          <div class="h1 text-primary mb-3" style="color: #F59E0B !important;"><i
+              class="fa-solid fa-money-bill-trend-up"></i></div>
+          <h4 class="fw-bold">3. Grow Wealth</h4>
+          <p class="text-muted">Watch your data transform into beautiful insights, helping you save more and spend
+            smarter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Features Section -->
+  <section id="features" class="py-5">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3">Why choose PennyFlow?</h2>
+        <p class="text-muted">Designed for people who want more than just a spreadsheet.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+          <div class="glass-panel feature-card">
+            <div class="feature-icon-wrapper icon-primary">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Smart Tracking</h4>
+            <p class="text-muted">Instantly log income and expenses. Keep an accurate reflection of your actual balance
+              at all times.</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+          <div class="glass-panel feature-card">
+            <div class="feature-icon-wrapper icon-success">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Secure & Private</h4>
+            <p class="text-muted">Your financial data stays local and secure. We heavily value your privacy in modern
+              personal finance.</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+          <div class="glass-panel feature-card">
+            <div class="feature-icon-wrapper icon-primary" style="background: rgba(217, 70, 239, 0.1); color: #D946EF;">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h4 class="fw-bold mb-3">AI Features</h4>
+            <p class="text-muted">Coming Soon: Deep AI-powered insights to help you manage and forecast your wealth
+              directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced Dynamic Calculator Widget -->
+  <section class="py-5 mb-5 glass-panel"
+    style="border-radius: 40px; margin: 0 20px; border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+    <div class="container py-5 text-center">
+      <h2 class="fw-bold mb-3 text-dark">Savings Potential Configurator</h2>
+      <p class="text-muted mb-5">Adjust the parameters to visually project your wealth growth using our live frontend
+        engine.</p>
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-lg-5 text-start pe-lg-5 mb-5 mb-lg-0">
+          <div class="mb-4">
+            <label class="form-label text-dark fw-medium d-flex justify-content-between">
+              Monthly Income <span id="valIncome" class="text-secondary fw-bold"
+                style="text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);">$5,000</span>
+            </label>
+            <input type="range" class="form-range" id="rangeIncome" min="1000" max="20000" step="500" value="5000"
+              oninput="updateCalculator()">
+          </div>
+          <div class="mb-4">
+            <label class="form-label text-dark fw-medium d-flex justify-content-between">
+              Monthly Expenses <span id="valExpense" class="text-primary fw-bold"
+                style="text-shadow: 0 0 10px rgba(13, 148, 136, 0.5);">$3,500</span>
+            </label>
+            <input type="range" class="form-range" id="rangeExpense" min="500" max="19000" step="100" value="3500"
+              oninput="updateCalculator()">
+          </div>
+
+          <div class="glass-panel p-4 mt-5 text-center"
+            style="border-radius: 20px; border: 1px solid rgba(13, 148, 136, 0.2); background: rgba(0, 15, 30, 0.5);">
+            <p class="text-muted mb-2 fs-6 text-uppercase tracking-wide" style="letter-spacing: 1px;">Projected Yearly
+              Savings</p>
+            <h2 class="text-dark fw-bold mb-0" id="valProjection"
+              style="text-shadow: 0 0 20px rgba(139, 92, 246, 0.6); font-size: 3rem;">$18,000</h2>
+          </div>
+        </div>
+
+        <div class="col-lg-4 text-center">
+          <div class="position-relative d-inline-block">
+            <svg width="280" height="280" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(0, 0, 0, 0.05)" stroke-width="8"></circle>
+              <circle id="calcRing" cx="50" cy="50" r="42" fill="none" stroke="var(--primary)" stroke-width="8"
+                stroke-dasharray="263.89" stroke-dashoffset="184.72" stroke-linecap="round"
+                style="transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform: rotate(-90deg); transform-origin: 50% 50%; filter: drop-shadow(0 0 10px rgba(13, 148, 136,0.6));">
+              </circle>
+            </svg>
+            <div class="position-absolute top-50 start-50 translate-middle">
+              <span class="fs-1 fw-bold text-dark d-block" id="calcPercent"
+                style="line-height: 1; margin-bottom: 5px;">30%</span>
+              <span class="d-block text-muted text-uppercase"
+                style="font-size: 0.8rem; letter-spacing: 2px;">Saved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row pt-4 pb-4">
+        <div class="col-lg-5 mb-4">
+          <h3 class="brand-font footer-title">
+            <div class="flowing-p-logo me-2 shadow-sm" style="font-size: 18px; width: 30px; height: 30px;">P</div>
+            PennyFlow
+          </h3>
+          <p class="footer-text mt-3 pr-lg-5">A premium financial application designed to easily track, manage, and
+            understand your everyday money.</p>
+        </div>
+        <div class="col-lg-2 offset-lg-1 col-md-4 mb-4">
+          <h5 class="footer-title">Product</h5>
+          <ul class="list-unstyled footer-text">
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Features</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Pricing</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5 class="footer-title">Legal</h5>
+          <ul class="list-unstyled footer-text">
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Privacy Policy</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5 class="footer-title">Social</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-muted fs-4"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="text-muted fs-4"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="text-muted fs-4"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-4 border-top border-secondary footer-text">
+        <p>&copy; 2026 PennyFlow. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Financial Health Check Modal -->
+  <div class="modal fade" id="healthCheckModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-panel border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Financial Health Check</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="quizContainer">
+            <p class="mb-4 text-muted">Answer a few quick questions to see where you stand.</p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12">
+                <h6 class="fw-bold text-dark mb-3">1. Do you know exactly how much you spent last month?</h6>
+              </div>
+              <div class="col-md-4">
+                <div class="quiz-card text-center" onclick="selectQuiz(this, 'q1', 'yes')">
+                  <i class="fa-solid fa-list-check text-primary fs-3 mb-2"></i>
+                  <p class="mb-0 fw-medium text-dark">Yes, strictly</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="quiz-card text-center" onclick="selectQuiz(this, 'q1', 'sortof')">
+                  <i class="fa-solid fa-scale-balanced text-secondary fs-3 mb-2"></i>
+                  <p class="mb-0 fw-medium text-dark">A rough idea</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="quiz-card text-center" onclick="selectQuiz(this, 'q1', 'no')">
+                  <i class="fa-solid fa-question text-danger fs-3 mb-2"></i>
+                  <p class="mb-0 fw-medium text-dark">No idea at all</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12">
+                <h6 class="fw-bold text-dark mb-3">2. How often do you exceed your budget?</h6>
+              </div>
+              <div class="col-md-4">
+                <div class="quiz-card text-center" onclick="selectQuiz(this, 'q2', 'never')">
+                  <i class="fa-solid fa-shield-heart text-success fs-3 mb-2"></i>
+                  <p class="mb-0 fw-medium text-dark">Never/Rarely</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="quiz-card text-center" onclick="selectQuiz(this, 'q2', 'sometimes')">
+                  <i class="fa-solid fa-triangle-exclamation text-secondary fs-3 mb-2"></i>
+                  <p class="mb-0 fw-medium text-dark">Sometimes</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="quiz-card text-center" onclick="selectQuiz(this, 'q2', 'often')">
+                  <i class="fa-solid fa-circle-exclamation text-danger fs-3 mb-2"></i>
+                  <p class="mb-0 fw-medium text-dark">Often/No budget</p>
+                </div>
+              </div>
+            </div>
+
+            <input type="hidden" id="q1" value="">
+            <input type="hidden" id="q2" value="">
+
+            <button class="btn btn-primary-custom w-100" onclick="showHealthResult()">Get My Result</button>
+          </div>
+
+          <style>
+            .quiz-card {
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: 12px;
+              padding: 15px 10px;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              background: var(--white);
+              height: 100%;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              min-height: 110px;
+            }
+
+            .quiz-card:hover {
+              border-color: var(--primary);
+              background: rgba(13, 148, 136, 0.05);
+              transform: translateY(-3px);
+            }
+
+            .quiz-card.selected {
+              border-color: var(--primary);
+              background: rgba(13, 148, 136, 0.15);
+              box-shadow: 0 8px 20px rgba(13, 148, 136, 0.2);
+            }
+
+            #quizContainer .row .col-12 h6 {
+              margin-bottom: 5px !important;
+            }
+          </style>
+          <div id="resultContainer" class="d-none text-center py-3">
+            <h3 id="resultTitle" class="mb-3 text-primary"></h3>
+            <p id="resultText" class="text-muted mb-4"></p>
+            <button class="btn btn-secondary-custom" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Hero Interactive Dashboard Logic
+    let heroBalance = 14230.50;
+    let heroIncome = 4500.00;
+    let heroExpense = 1250.00;
+    let heroIncomePercent = 75;
+    let heroExpensePercent = 35;
+
+    function simulateHeroAction(type) {
+      if (type === 'income') {
+        heroIncome += 100;
+        heroBalance += 100;
+      } else {
+        heroExpense += 50;
+        heroBalance -= 50;
+      }
+
+      const targetIncomeGoal = 6000;
+      heroIncomePercent = Math.min(100, (heroIncome / targetIncomeGoal) * 100);
+      heroExpensePercent = Math.min(100, (heroExpense / heroIncome) * 100);
+
+      document.getElementById('heroBalance').innerText = '$' + heroBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('heroIncomeText').innerText = '+$' + heroIncome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('heroExpenseText').innerText = '-$' + heroExpense.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      document.getElementById('heroIncomeBar').style.width = heroIncomePercent + '%';
+      document.getElementById('heroExpenseBar').style.width = heroExpensePercent + '%';
+    }
+
+    // Psychology Section Interface Logic
+    function updatePeaceGauge() {
+      const checks = document.querySelectorAll('.check-peace');
+      let checkedCount = 0;
+      checks.forEach(c => { if (c.checked) checkedCount++; });
+
+      const percent = (checkedCount / checks.length) * 100;
+
+      const circumference = 2 * Math.PI * 40; // r=40
+      const offset = circumference - (percent / 100) * circumference;
+      document.getElementById('peaceGauge').style.strokeDashoffset = offset;
+
+      document.getElementById('peacePercent').innerText = Math.round(percent) + '%';
+      const icon = document.getElementById('peaceIcon');
+      if (percent === 100) {
+        document.getElementById('peaceGauge').style.stroke = 'var(--secondary)';
+        icon.classList.add('text-secondary');
+        icon.classList.remove('text-dark');
+      } else {
+        document.getElementById('peaceGauge').style.stroke = 'var(--primary)';
+        icon.classList.remove('text-secondary');
+        icon.classList.add('text-dark');
+      }
+    }
+
+    // Advanced Calculator Logic
+    function updateCalculator() {
+      const income = parseInt(document.getElementById('rangeIncome').value);
+      let expense = parseInt(document.getElementById('rangeExpense').value);
+
+      if (expense > income) {
+        expense = income;
+        document.getElementById('rangeExpense').value = expense;
+      }
+
+      const savedMonthly = income - expense;
+      const yearly = savedMonthly * 12;
+      const percent = (savedMonthly / income) * 100;
+
+      document.getElementById('valIncome').innerText = "$" + income.toLocaleString();
+      document.getElementById('valExpense').innerText = "$" + expense.toLocaleString();
+      document.getElementById('valProjection').innerText = "$" + yearly.toLocaleString();
+      document.getElementById('calcPercent').innerText = Math.round(percent) + "%";
+
+      const circumference = 2 * Math.PI * 42;
+      const offset = circumference - (percent / 100) * circumference;
+      document.getElementById('calcRing').style.strokeDashoffset = offset;
+
+      const ring = document.getElementById('calcRing');
+      if (percent < 10) {
+        ring.style.stroke = "#ef4444"; // danger
+        ring.style.filter = "drop-shadow(0 0 10px rgba(239, 68, 68, 0.6))";
+      } else if (percent > 40) {
+        ring.style.stroke = "var(--secondary)";
+        ring.style.filter = "drop-shadow(0 0 10px rgba(139, 92, 246, 0.6))";
+      } else {
+        ring.style.stroke = "var(--primary)";
+        ring.style.filter = "drop-shadow(0 0 10px rgba(13, 148, 136, 0.6))";
+      }
+    }
+
+    // Financial Health Check Logic
+    function selectQuiz(element, qId, value) {
+      document.getElementById(qId).value = value;
+      const siblings = element.closest('.row').querySelectorAll('.quiz-card');
+      siblings.forEach(s => s.classList.remove('selected'));
+      element.classList.add('selected');
+    }
+
+    function showHealthResult() {
+      const q1 = document.getElementById('q1').value;
+      const q2 = document.getElementById('q2').value;
+
+      if (!q1 || !q2) {
+        alert('Please select an option for both questions.');
+        return;
+      }
+
+      let title = "You're Doing Great!";
+      let text = "Keep up the good habits. PennyFlow can help you optimize even further.";
+
+      if (q1 === 'no' || q2 === 'often') {
+        title = "Room for Improvement";
+        text = "Tracking your expenses is the best first step. Let PennyFlow handle the hard work!";
+      } else if (q1 === 'sortof' || q2 === 'sometimes') {
+        title = "On the Right Track";
+        text = "You have good instincts. PennyFlow will give you the exact numbers you need.";
+      }
+
+      document.getElementById('quizContainer').classList.add('d-none');
+      document.getElementById('resultContainer').classList.remove('d-none');
+      document.getElementById('resultTitle').innerText = title;
+      document.getElementById('resultText').innerText = text;
+    }
+
+    // Reset modal on close
+    const healthModal = document.getElementById('healthCheckModal');
+    if (healthModal) {
+      healthModal.addEventListener('hidden.bs.modal', function () {
+        document.getElementById('quizContainer').classList.remove('d-none');
+        document.getElementById('resultContainer').classList.add('d-none');
+      });
+    }
+
+    // Add scrolled class to navbar on scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+
+</html>

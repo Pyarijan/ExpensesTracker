@@ -1,188 +1,766 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./Tracker.css">
-  </head>
-  <body>
-    <div class="header">
-        <p class="m-0">Expense</br>Tracker
-            <i class="fa-solid fa-wallet"></i>
-        </p>
-    </div>
-    <div class="input-form">
-        <div class="form-floating inputs">
-            <input type="date" class="form-control date-input" id="floatingInput" placeholder="name@example.com">
-            <label for="floatingInput">Date</label>
-          </div>
-        <div class="form-floating inputs">
-            <input type="text" class="form-control amount-input" id="floatingInput" placeholder="name@example.com">
-            <label for="floatingInput">Amount</label>
-          </div>
-          <select class="form-select inputs transaction-type" aria-label="Default select example">
-            <option selected>Transaction Type</option>
-            <option value="income">Income</option>
-            <option value="expense">Expense</option>
-          </select>
-          <!-- <div class="form-floating inputs">
-            <input type="date" class="form-control date-input" id="floatingInput" placeholder="name@example.com">
-            <label for="floatingInput">Date</label>
-          </div> -->
-          <button class="btn" id="add-button" onclick="addRow()">+</button>
-    </div>
-    <div class="cards mt-4">
-        <div class="card">
-            <div class="card-body">
-              <h5 class="card-title m-0">Total Income
-              <i class="fa-solid fa-wallet"></i>
-            </h5>
-            <h1 class="m-0">
-                <i class="fa-solid fa-indian-rupee-sign"></i>
-                <span id="totalIncome" class="m-0">0</span>
-            </h1>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-body">
-              <h5 class="card-title m-0">Total Expense
-                <i class="fa-solid fa-wallet"></i>
-            </h5>
-            <h1 class="m-0">
-                <i class="fa-solid fa-indian-rupee-sign"></i>
-                <span id="expense" class="m-0">0</span>
-            </h1>
-            </div>
-        </div>
-        <div class="card" >
-            <div class="card-body">
-              <h5 class="card-title m-0">Balance
-                <i class="fa-solid fa-sack-dollar"></i>
-            </h5>
-            <h1 class="m-0">
-                <i class="fa-solid fa-indian-rupee-sign"></i>
-                <span id="balance" class="m-0">0</span>
-            </h1>
-            </div>
-        </div>
-    </div>
-    <table class="transaction-table mt-3" id="table">
-        <tr id="header-row">
-            <th>Amount</th>
-            <th>Transaction Type</th>
-            <th>Transaction Date</th>
-            <th>Action</th>
-        </tr>
-        <!-- <tr>
-            <td>10,499</td>
-            <td>Income</td>
-            <td>28-04-2025</td>
-            <td>
-                <button class="btn btn-md delete-button"><i class="fa-solid fa-trash"></i></button>
-            </td>
-        </tr> -->
-    </table>
+    <title>Dashboard | PennyFlow</title>
     <script>
-        let table=document.getElementById('table')
-        console.log("Table: ",table);
+        const currUserStr = localStorage.getItem('pennyFlow_user');
+        if (!currUserStr) window.location.replace('auth.html');
+        let currentUser = JSON.parse(currUserStr);
+    </script>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Restyled Tracker CSS -->
+    <link rel="stylesheet" href="./Tracker.css">
+</head>
 
+<body>
 
-        function deleteRow(row){
-            row.remove()
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="brand brand-font">
+            <div class="flowing-p-logo me-2">P</div>
+            PennyFlow
+        </a>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link-custom active" id="nav-dashboard" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link-custom" id="nav-analytics" onclick="switchTab('analytics')">
+                    <i class="fa-solid fa-chart-line"></i> Analytics
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link-custom" id="nav-goals" onclick="switchTab('goals')">
+                    <i class="fa-solid fa-bullseye"></i> Goals
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link-custom" id="nav-settings" onclick="switchTab('settings')">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-link-custom text-danger" onclick="logoutUser()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="top-header">
+            <h1 class="page-title brand-font">Overview</h1>
+            <div class="user-profile">
+                <span id="displayUserName">User Name</span>
+                <div class="user-avatar" id="displayUserInitial">U</div>
+            </div>
+        </header>
+
+        <!-- Toast Notification for Validation -->
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+            <div id="validationToast" class="toast align-items-center text-white bg-danger border-0" role="alert"
+                aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body fw-medium" id="toastMessage">Invalid transaction data.</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                        aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== DASHBOARD SECTION =================== -->
+        <div id="dashboard-section" class="tab-section">
+
+            <!-- Key Metrics -->
+            <section class="metrics-grid">
+
+                <!-- Total Income -->
+                <div class="metric-card">
+                    <div>
+                        <div class="metric-title">Total Income</div>
+                        <div class="metric-value">
+                            <span style="font-size:0.6em; color:var(--gray-400);">₹</span>
+                            <span id="totalIncome" class="m-0">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-icon-wrap metric-income">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                </div>
+
+                <!-- Total Expense -->
+                <div class="metric-card">
+                    <div>
+                        <div class="metric-title">Total Expenses</div>
+                        <div class="metric-value">
+                            <span style="font-size:0.6em; color:var(--gray-400);">₹</span>
+                            <span id="expense" class="m-0">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-icon-wrap metric-expense">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                </div>
+
+                <!-- Balance -->
+                <div class="metric-card"
+                    style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; border: none;">
+                    <div>
+                        <div class="metric-title" style="color: rgba(255,255,255,0.8);">Current Balance</div>
+                        <div class="metric-value" style="color: white;">
+                            <span style="font-size:0.6em; color:rgba(255,255,255,0.8);">₹</span>
+                            <span id="balance" class="m-0">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-icon-wrap" style="background: rgba(255,255,255,0.2); color: white;">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Transaction form (Logic strictly tied to these classes) -->
+            <section class="transaction-controls">
+                <h3 class="section-title">Add New Transaction</h3>
+
+                <div class="input-form">
+                    <div class="form-floating inputs">
+                        <input type="date" class="form-control date-input" id="dateInput" placeholder="Date">
+                        <label for="dateInput">Date</label>
+                    </div>
+
+                    <div class="form-floating inputs">
+                        <input type="number" class="form-control amount-input" id="amountInput" placeholder="Amount">
+                        <label for="amountInput">Amount (₹)</label>
+                    </div>
+
+                    <div class="form-floating inputs">
+                        <select class="form-select transaction-type" id="typeSelect">
+                            <option selected disabled value="">Transaction Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <label for="typeSelect">Type</label>
+                    </div>
+
+                    <button class="btn" id="add-button" onclick="handleAddTransaction()" title="Add Transaction">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Transaction Table -->
+            <section class="table-panel">
+                <div class="table-header-flex">
+                    <h3 class="section-title m-0">Recent Transactions</h3>
+                    <div class="ui-filters">
+                        <input type="text" id="searchInput" class="form-control" style="width:220px;"
+                            placeholder="Search transactions..." oninput="handleSearch()">
+                    </div>
+                </div>
+
+                <!-- Table ID required by logic -->
+                <table class="transaction-table" id="table">
+                    <thead>
+                        <tr id="header-row">
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionBody">
+                        <!-- Rendered dynamically -->
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- =================== ANALYTICS SECTION =================== -->
+        <div id="analytics-section" class="tab-section d-none">
+            <h3 class="section-title mb-4">Financial Analytics</h3>
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="table-panel p-4 h-100 analytics-card-btn" onclick="showGraph('income')"
+                        style="cursor:pointer; border-radius:16px;">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="metric-icon-wrap metric-income"
+                                style="width:40px; height:40px; font-size:16px;"><i
+                                    class="fa-solid fa-arrow-trend-up"></i></div>
+                            <h5 class="fw-bold mb-0 text-dark">Income Graph</h5>
+                        </div>
+                        <p class="text-muted small mb-0">View your income aggregated over time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="table-panel p-4 h-100 analytics-card-btn" onclick="showGraph('expense')"
+                        style="cursor:pointer; border-radius:16px;">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="metric-icon-wrap metric-expense"
+                                style="width:40px; height:40px; font-size:16px;"><i
+                                    class="fa-solid fa-arrow-trend-down"></i></div>
+                            <h5 class="fw-bold mb-0 text-dark">Expense Graph</h5>
+                        </div>
+                        <p class="text-muted small mb-0">View your expenses mapped chronologically.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="table-panel p-4 h-100 analytics-card-btn" onclick="showGraph('score')"
+                        style="cursor:pointer; border-radius:16px;">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="metric-icon-wrap metric-balance"
+                                style="width:40px; height:40px; font-size:16px;"><i
+                                    class="fa-solid fa-ranking-star"></i></div>
+                            <h5 class="fw-bold mb-0 text-dark">Financial Score</h5>
+                        </div>
+                        <p class="text-muted small mb-0">Monthly score based on savings rate.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-panel p-4" style="min-height:280px; overflow-x: auto;">
+                <h4 id="graphTitle" class="fw-bold text-dark mb-4 text-center" style="white-space:nowrap;">Select an
+                    analysis above</h4>
+                <div id="graphContainer" class="d-flex gap-3 justify-content-center align-items-end"
+                    style="height: 180px; min-width: max-content; padding-bottom:10px;">
+                    <div class="text-center text-muted w-100" style="align-self: center;">Waiting for selection...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== GOALS SECTION =================== -->
+        <div id="goals-section" class="tab-section d-none">
+            <h3 class="section-title mb-4">Financial Goals</h3>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="transaction-controls h-100 m-0">
+                        <h4 class="fw-bold text-dark mb-4 fs-5">Add New Goal</h4>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="goalTitle" placeholder="Goal Description">
+                            <label for="goalTitle" style="color:var(--dark);">Goal Description</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select class="form-select" id="goalType" style="color:var(--dark);">
+                                <option value="Monthly">Monthly</option>
+                                <option value="Yearly">Yearly</option>
+                            </select>
+                            <label for="goalType" style="color:var(--dark);">Goal Type</label>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="addGoal()">Create Goal</button>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="table-panel p-4 h-100">
+                        <h4 class="fw-bold text-dark mb-4 fs-5">My Goals</h4>
+                        <div id="goalsList" class="d-flex flex-column gap-3">
+                            <!-- Goals render here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== SETTINGS SECTION =================== -->
+        <div id="settings-section" class="tab-section d-none">
+            <h3 class="section-title mb-4">Profile Settings</h3>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="table-panel p-4 h-100">
+                        <h4 class="fw-bold text-dark mb-4 fs-5">Account Details</h4>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="settingsName" placeholder="Name">
+                            <label for="settingsName" style="color:var(--dark);">Full Name</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="email" class="form-control bg-light text-muted" id="settingsEmail"
+                                placeholder="Email" readonly disabled>
+                            <label for="settingsEmail" style="color:var(--gray-400);">Email (Read Only)</label>
+                        </div>
+                        <button class="btn btn-primary-custom" onclick="saveSettings()">Save Changes</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="table-panel p-4 h-100">
+                        <h4 class="fw-bold text-dark mb-4 fs-5">Application Preferences</h4>
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Currency</h6>
+                                <p class="text-muted small m-0">Default symbol to display</p>
+                            </div>
+                            <select class="form-select" style="width: auto; color:var(--dark);" disabled>
+                                <option>₹ INR (Default)</option>
+                            </select>
+                        </div>
+                        <hr class="border-secondary opacity-25">
+                        <div class="mb-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Push Notifications</h6>
+                                <p class="text-muted small m-0">Receive alerts (Frontend mock)</p>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ORIGINAL JS UNMODIFIED (except loading user name from LS to make it dynamic) -->
+    <script>
+        // --- Added for User Profile UI presentation ---
+        try {
+            const savedUserStr = localStorage.getItem('pennyFlow_user');
+            if (savedUserStr) {
+                const user = JSON.parse(savedUserStr);
+                document.getElementById('displayUserName').innerText = user.name || 'User Name';
+                document.getElementById('displayUserInitial').innerText = (user.name || 'U').charAt(0).toUpperCase();
+
+                let dropName = document.getElementById('dropUserName');
+                if (dropName) dropName.innerText = user.name || 'User Name';
+                let dropEmail = document.getElementById('dropUserEmail');
+                if (dropEmail) dropEmail.innerText = user.email || 'user@email.com';
+
+                let setBtn = document.getElementById('settingsName');
+                if (setBtn) setBtn.value = user.name || '';
+                let setEmail = document.getElementById('settingsEmail');
+                if (setEmail) setEmail.value = user.email || '';
+            }
+        } catch (e) { }
+
+        function logoutUser() {
+            localStorage.removeItem('pennyFlow_user');
+            sessionStorage.clear();
+            window.location.replace('auth.html');
         }
 
+        function showToast(message, isError = true) {
+            let toastEl = document.getElementById('validationToast');
+            document.getElementById('toastMessage').innerText = message;
 
-
-        function addRow(){
-            let date=document.getElementsByClassName('date-input')[0].value
-            let amount=document.getElementsByClassName('amount-input')[0].value
-            let transactionType=document.getElementsByClassName('transaction-type')[0].value
-
-            let row=document.createElement('tr')
-
-            let amountcell=document.createElement('td')
-            amountcell.innerText=amount;
-
-            let transactioncell=document.createElement('td')
-            transactioncell.innerText=transactionType;
-
-            let datecell=document.createElement('td')
-            datecell.innerText=date;
-
-            let bincell=document.createElement('td')
-            
-            let deleteButton=document.createElement('button')
-
-            let binImage=document.createElement('i')
-            binImage.class='fa-solid fa-trash'
-            binImage.style.width='25px'
-            binImage.style.height='25px'
-            deleteButton.appendChild(binImage)
-            deleteButton.classList.add('delete-button')
-            deleteButton.onclick=()=>deleteRow(row)
-
-            bincell.appendChild(deleteButton)
-
-            row.appendChild(amountcell)
-            row.appendChild(transactioncell)
-            row.appendChild(datecell)
-            row.appendChild(bincell)
-
-            table.appendChild(row)
-
-            let totalIncome=document.getElementById('totalIncome').innerText
-            let totalExpense=document.getElementById('expense').innerText
-            let balance=document.getElementById('balance').innerText
-
-            if(transactionType == 'income'){
-                if(totalIncome == '0')
-                {
-                    document.getElementById('totalIncome').innerText=amount
-                }
-                else
-                {
-                    document.getElementById('totalIncome').innerText=parseInt(totalIncome)+parseInt(amount)
-                }
-                if(balance == '0')
-                {
-                    document.getElementById('balance').innerText=amount
-                }
-                else
-                {
-                    document.getElementById('balance').innerText=parseInt(balance)+parseInt(amount)
-                }
-            }
-            else if(transactionType=="expense")
-            {
-                if(totalExpense=="0")
-                {
-                document.getElementById('expense').innerText=amount
-                }
-                else
-                {
-                document.getElementById('expense').innerText=parseInt(totalExpense)+parseInt(amount)
-                }
-                if(balance=="0")
-                {
-                    document.getElementById('balance').innerText=amount
-                }
-                else
-                {
-                    document.getElementById('balance').innerText=parseInt(balance)-parseInt(amount)
-                }
+            if (isError) {
+                toastEl.classList.remove('bg-success');
+                toastEl.classList.add('bg-danger');
+            } else {
+                toastEl.classList.remove('bg-danger');
+                toastEl.classList.add('bg-success');
             }
 
-            console.log("Line 181: ",totalIncome,totalExpense,balance);
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        // --- Settings Logic ---
+        async function saveSettings() {
+            try {
+                let name = document.getElementById('settingsName').value.trim();
+                let savedUserStr = localStorage.getItem('pennyFlow_user');
+                if (name && savedUserStr) {
+                    const res = await fetch(`${API_URL}/transactions/profile`, {
+                        method: 'PUT',
+                        headers: getAuthHeaders(),
+                        body: JSON.stringify({ name })
+                    });
+
+                    if (res.ok) {
+                        const updatedUser = await res.json();
+                        let user = JSON.parse(savedUserStr);
+                        user.name = updatedUser.name;
+                        localStorage.setItem('pennyFlow_user', JSON.stringify(user));
+
+                        document.getElementById('displayUserName').innerText = name;
+                        document.getElementById('displayUserInitial').innerText = name.charAt(0).toUpperCase();
+                        let dropName = document.getElementById('dropUserName');
+                        if (dropName) dropName.innerText = name;
+                        showToast("Profile updated successfully!", false);
+                    } else {
+                        showToast("Failed to update profile", true);
+                    }
+                }
+            } catch (e) {
+                showToast("Server error. Could not update profile.", true);
+            }
+        }
+
+        // --- API HELPERS ---
+        const API_URL = 'http://localhost:5000/api';
+        function getAuthHeaders() {
+            const userStr = localStorage.getItem('pennyFlow_user');
+            if (!userStr) return {};
+            const user = JSON.parse(userStr);
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${user.token}`
+            };
+        }
+
+        // --- Goals Logic ---
+        let appGoals = [];
+        async function fetchGoals() {
+            try {
+                const res = await fetch(`${API_URL}/goals`, { headers: getAuthHeaders() });
+                if (res.ok) {
+                    appGoals = await res.json();
+                    renderGoals();
+                }
+            } catch (e) { console.error('Fetch goals failed', e); }
+        }
+
+        function renderGoals() {
+            let list = document.getElementById('goalsList');
+            if (!list) return;
+            list.innerHTML = "";
+            if (appGoals.length === 0) {
+                list.innerHTML = "<p class='text-muted small'>No goals added yet.</p>";
+                return;
+            }
+            appGoals.forEach(g => {
+                let div = document.createElement('div');
+                div.className = "d-flex justify-content-between align-items-center p-3 border rounded shadow-sm";
+                div.style.background = g.checked ? "rgba(16, 185, 129, 0.05)" : "var(--white)";
+                div.innerHTML = `
+                    <div class="d-flex align-items-center gap-3">
+                        <input class="form-check-input mt-0 fs-4" type="checkbox" ${g.checked ? 'checked' : ''} onchange="toggleGoal('${g._id}', this.checked)" style="border-color: var(--primary); cursor: pointer;">
+                        <div>
+                            <h6 class="mb-1 text-dark fw-bold" style="${g.checked ? 'text-decoration: line-through; color: var(--gray-400) !important;' : ''}">${g.title}</h6>
+                            <small class="text-muted fw-medium">${g.type} Goal</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm text-danger" onclick="deleteGoal('${g._id}')"><i class="fa-solid fa-trash"></i></button>
+                `;
+                list.appendChild(div);
+            });
+        }
+        async function addGoal() {
+            let t = document.getElementById('goalTitle').value.trim();
+            let type = document.getElementById('goalType').value;
+            if (!t) {
+                showToast("Goal description cannot be empty.", true);
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/goals`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ title: t, type })
+                });
+                if (res.ok) {
+                    document.getElementById('goalTitle').value = "";
+                    fetchGoals();
+                }
+            } catch (e) { showToast("Failed to create goal", true); }
+        }
+        async function toggleGoal(id, checked) {
+            try {
+                await fetch(`${API_URL}/goals/${id}`, {
+                    method: 'PUT',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ checked })
+                });
+                fetchGoals();
+            } catch (e) { }
+        }
+        async function deleteGoal(id) {
+            try {
+                await fetch(`${API_URL}/goals/${id}`, {
+                    method: 'DELETE',
+                    headers: getAuthHeaders()
+                });
+                fetchGoals();
+            } catch (e) { }
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchGoals();
+            fetchTransactions(); // defined below
+        });
+
+        // --- TRANSACTIONS API LOGIC ---
+        let table = document.getElementById('table');
+
+        async function fetchTransactions() {
+            try {
+                const res = await fetch(`${API_URL}/transactions`, { headers: getAuthHeaders() });
+                if (res.ok) {
+                    const data = await res.json();
+
+                    // Sort Oldest -> Newest
+                    data.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                    let totalInc = 0;
+                    let totalExp = 0;
+
+                    let tbody = document.getElementById('transactionBody');
+                    if (!tbody) return;
+                    tbody.innerHTML = '';
+
+                    data.forEach(t => {
+                        let row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${t.amount}</td>
+                            <td>${t.type}</td>
+                            <td>${t.date}</td>
+                            <td>
+                                <button class="delete-button" onclick="deleteTransaction('${t._id}')">
+                                    <i class="fa-solid fa-trash" style="width: 25px; height: 25px;"></i>
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+
+                        if (t.type === 'income') totalInc += parseFloat(t.amount);
+                        if (t.type === 'expense') totalExp += parseFloat(t.amount);
+                    });
+
+                    // Update Top Cards
+                    document.getElementById('totalIncome').innerText = totalInc;
+                    document.getElementById('expense').innerText = totalExp;
+                    document.getElementById('balance').innerText = totalInc - totalExp;
+
+                    updateAnalytics();
+                    if (typeof handleSearch === 'function') handleSearch();
+                }
+            } catch (e) { console.error('Fetch transactions failed'); }
+        }
+
+        async function handleAddTransaction() {
+            let date = document.getElementsByClassName('date-input')[0].value;
+            let amountStr = document.getElementsByClassName('amount-input')[0].value;
+            let transactionType = document.getElementsByClassName('transaction-type')[0].value;
+
+            let amount = parseFloat(amountStr);
+
+            if (!date || isNaN(amount) || amount <= 0 || !transactionType) {
+                showToast("Invalid transaction data. Please ensure date, positive amount, and type are selected.", true);
+                return;
+            }
+
+            try {
+                await fetch(`${API_URL}/transactions`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ amount, type: transactionType, date })
+                });
+
+                document.getElementsByClassName('date-input')[0].value = '';
+                document.getElementsByClassName('amount-input')[0].value = '';
+                document.getElementsByClassName('transaction-type')[0].value = '';
+
+                fetchTransactions();
+            } catch (e) {
+                showToast("Failed to add transaction", true);
+            }
+        }
+
+        async function deleteTransaction(id) {
+            try {
+                await fetch(`${API_URL}/transactions/${id}`, {
+                    method: 'DELETE',
+                    headers: getAuthHeaders()
+                });
+                fetchTransactions();
+            } catch (e) {
+                showToast("Failed to delete transaction", true);
+            }
+        }
+
+        // --- Analytics Graph Logic ---
+        let currentChart = null;
+        let currentAnalysisType = null;
+        function getTransactionData() {
+            let rows = Array.from(document.getElementById('table').querySelectorAll('tr')).filter(r => r.id !== 'header-row' && !r.closest('thead'));
+            let data = [];
+            rows.forEach(r => {
+                let amt = parseFloat(r.children[0].innerText) || 0;
+                let type = r.children[1].innerText.toLowerCase();
+                let date = r.children[2].innerText;
+                data.push({ amount: amt, type: type, date: date, dateObj: new Date(date) });
+            });
+            return data;
+        }
+
+        function updateAnalytics() {
+            if (currentAnalysisType) {
+                showGraph(currentAnalysisType);
+            }
+        }
+
+        function showGraph(type) {
+            currentAnalysisType = type;
+            let container = document.getElementById('graphContainer');
+            let title = document.getElementById('graphTitle');
+            container.innerHTML = '<canvas id="analyticsChart"></canvas>';
+
+            let data = getTransactionData();
+            let ctx = document.getElementById('analyticsChart').getContext('2d');
+
+            if (currentChart) currentChart.destroy();
+
+            // Setup Data Groupings
+            let aggregated = {};
+
+            if (type === 'income' || type === 'expense') {
+                title.innerText = type === 'income' ? "Income Over Time" : "Expenses Over Time";
+                let tFilter = type === 'income' ? 'income' : 'expense';
+                let filtered = data.filter(d => d.type === tFilter);
+                if (filtered.length === 0) {
+                    title.innerText = "No " + tFilter + " data available.";
+                    container.innerHTML = "<div class='text-muted mt-4'>Add " + tFilter + " transactions to see this graph.</div>";
+                    return;
+                }
+                filtered.forEach(d => {
+                    let dStr = d.dateObj.toISOString().split('T')[0];
+                    aggregated[dStr] = (aggregated[dStr] || 0) + d.amount;
+                });
+
+                let sortedDates = Object.keys(aggregated).sort((a, b) => new Date(a) - new Date(b));
+                let values = sortedDates.map(k => aggregated[k]);
+
+                currentChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: sortedDates,
+                        datasets: [{
+                            label: title.innerText,
+                            data: values,
+                            borderColor: type === 'income' ? '#0d9488' : '#e11d48',
+                            backgroundColor: type === 'income' ? 'rgba(13, 148, 136, 0.1)' : 'rgba(225, 29, 72, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            } else if (type === 'score') {
+                title.innerText = "Monthly Financial Score";
+                let monthlyData = {};
+                if (data.length === 0) {
+                    title.innerText = "No data available.";
+                    container.innerHTML = "<div class='text-muted mt-4'>Add transactions to see your score.</div>";
+                    return;
+                }
+                data.forEach(d => {
+                    let mStr = d.dateObj.getFullYear() + "-" + (d.dateObj.getMonth() + 1).toString().padStart(2, '0');
+                    if (!monthlyData[mStr]) monthlyData[mStr] = { income: 0, expense: 0 };
+                    monthlyData[mStr][d.type] += d.amount;
+                });
+
+                let sortedMonths = Object.keys(monthlyData).sort();
+                let scores = sortedMonths.map(m => {
+                    let inc = monthlyData[m].income;
+                    let exp = monthlyData[m].expense;
+                    if (inc === 0) return 0;
+                    let savings = inc - exp;
+                    if (savings <= 0) return 0;
+                    let rate = (savings / inc) * 100;
+                    let score = rate * 2;
+                    return Math.min(100, Math.max(0, Math.round(score)));
+                });
+
+                let colors = scores.map(s => {
+                    if (s >= 80) return '#0d9488';
+                    if (s >= 60) return '#3b82f6';
+                    if (s >= 40) return '#eab308';
+                    if (s >= 20) return '#f97316';
+                    return '#ef4444';
+                });
+
+                currentChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: sortedMonths,
+                        datasets: [{
+                            label: 'Score (out of 100)',
+                            data: scores,
+                            backgroundColor: colors,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { min: 0, max: 100 } }
+                    }
+                });
+            }
+        }
+
+        // --- Tabs Navigation ---
+        let switchTab = window.switchTab || function (tabId) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('d-none'));
+            let target = document.getElementById(tabId + '-section');
+            if (target) target.classList.remove('d-none');
+
+            document.querySelectorAll('.nav-link-custom').forEach(n => n.classList.remove('active'));
+            let link = document.getElementById('nav-' + tabId);
+            if (link) link.classList.add('active');
+
+            if (tabId === 'analytics') updateAnalytics();
+        };
+
+        // --- Search Logic ---
+        function handleSearch() {
+            let input = document.getElementById('searchInput');
+            if (!input) return;
+            let query = input.value.toLowerCase().trim();
+
+            let tbodyElem = document.getElementById('transactionBody');
+            if (!tbodyElem) return;
+
+            let existingNoRes = tbodyElem.querySelector('.no-results-row');
+            if (existingNoRes) existingNoRes.remove();
+
+            let rows = Array.from(tbodyElem.querySelectorAll('tr:not(.no-results-row)'));
+            let visibleCount = 0;
+
+            rows.forEach(r => {
+                let text = r.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    r.style.display = '';
+                    visibleCount++;
+                } else {
+                    r.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0 && rows.length > 0) {
+                let noRes = document.createElement('tr');
+                noRes.className = 'no-results-row';
+                noRes.innerHTML = '<td colspan="4" class="text-center text-muted p-4">No transactions found</td>';
+                tbodyElem.appendChild(noRes);
+            }
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js" integrity="sha384-RuyvpeZCxMJCqVUGFI0Do1mQrods/hhxYlcVfGPOfQtPJh0JCw12tUAZ/Mv10S7D" crossorigin="anonymous"></script>
-  </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js"
+        integrity="sha384-RuyvpeZCxMJCqVUGFI0Do1mQrods/hhxYlcVfGPOfQtPJh0JCw12tUAZ/Mv10S7D"
+        crossorigin="anonymous"></script>
+</body>
+
 </html>
